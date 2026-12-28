@@ -1,0 +1,41 @@
+model:
+  width: 768
+  layers: 16
+  query_heads: 12
+  kv_heads: 4
+  ffn_width: 2048
+  image_dim: 768
+  text_dim: 768
+  patch_grid: 16
+  max_text_tokens: 64
+  embodiments: 1
+  horizon: 20
+  norm_eps: 0.000001
+  rope_min_period: 0.1
+  rope_max_period: 32.0
+  flow_features: 256
+  flow_min_cycles: 0.25
+  flow_max_cycles: 64.0
+  history_seconds: 4.0
+  attention:
+    backend: flex
+    block_size: [128, 128]
+    query_tile: 64
+    key_tile: 64
+  activation_checkpointing: mlp
+flow:
+  max_prefix: 6
+  prefix_decay: 2.0
+training:
+  learning_rate: 0.0003
+  betas: [0.9, 0.95]
+  weight_decay: 0.05
+  grad_clip: 1.0
+  updates: 10000
+  warmup: 500
+  final_lr_fraction: 0.1
+  accumulation: 2
+  precision: bf16
+  seed: 0
+  compile_blocks: true
+  fused_adamw: true

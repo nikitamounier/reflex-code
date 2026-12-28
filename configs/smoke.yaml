@@ -1,0 +1,22 @@
+model:
+  width: 32
+  layers: 2
+  query_heads: 4
+  kv_heads: 2
+  ffn_width: 64
+  image_dim: 16
+  text_dim: 16
+  patch_grid: 4
+  max_text_tokens: 8
+  horizon: 4
+  flow_features: 32
+  attention: sdpa
+flow:
+  max_prefix: 2
+  prefix_decay: 2.0
+training:
+  updates: 6
+  warmup: 1
+  accumulation: 2
+  precision: fp32
+  seed: 42

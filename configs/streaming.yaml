@@ -1,0 +1,27 @@
+batch_size: 4
+workers: 4
+prefetch_batches: 1
+encoder_minibatch: 64
+validation_batches: 8
+t5_revision: a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1
+dino_revision: f9e44c814b77203eaa57a6bdbbd535f21ede1415
+window:
+  prediction_start_seconds: 4.0
+  prediction_points: 20
+  prediction_hz: 5.0
+  action_hz: 20.0
+  state_hz: 15.0
+  image_hz: 15.0
+  stride_seconds: 4.0
+  max_state_age: 0.1
+  max_label_gap: 0.08
+packing:
+  max_tokens: 395210
+  max_rows: 512
+prefetch_bytes: 4294967296
+global_validation_blocks: 32
+storage:
+  cache_gb: 1000
+  block_gb: 80
+  shuffle_groups: 8
+  download_workers: 4

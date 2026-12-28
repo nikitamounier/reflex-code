@@ -1,0 +1,36 @@
+reflex-25m:
+  width: 512
+  layers: 8
+  query_heads: 8
+  kv_heads: 2
+  ffn_width: 1408
+reflex-48m:
+  width: 512
+  layers: 16
+  query_heads: 8
+  kv_heads: 2
+  ffn_width: 1408
+reflex-105m:
+  width: 768
+  layers: 16
+  query_heads: 12
+  kv_heads: 3
+  ffn_width: 2112
+reflex-7m:
+  width: 256
+  layers: 8
+  query_heads: 4
+  kv_heads: 1
+  ffn_width: 704
+reflex-4m:
+  width: 256
+  layers: 4
+  query_heads: 4
+  kv_heads: 1
+  ffn_width: 704
+reflex-278m:
+  width: 1024
+  layers: 24
+  query_heads: 16
+  kv_heads: 4
+  ffn_width: 2816

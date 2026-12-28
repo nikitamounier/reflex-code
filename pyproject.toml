@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reflex-actions"
+version = "0.1.0"
+description = "Full-duplex action modeling with Reflex."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = ["safetensors>=0.5", "torch>=2.7,<3", "pyyaml>=6,<7", "numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+encoders = [
+    "transformers>=5.17,<6",
+    "sentencepiece>=0.2,<1",
+    "torchvision>=0.22,<1",
+]
+data = [
+    "pyarrow>=18,<26",
+    "av>=14,<19",
+    "pillow>=11,<13",
+    "scipy>=1.14,<2",
+    "huggingface-hub>=0.30,<2",
+    "filelock>=3.16,<4",
+]
+experiments = ["matplotlib>=3.9", "scipy>=1.14", "safetensors>=0.5"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1", "scipy>=1.14", "safetensors>=0.5"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["reflex"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["cuda: requires a CUDA GPU", "encoders: requires the optional Transformers dependency"]

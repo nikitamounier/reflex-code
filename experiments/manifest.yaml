@@ -1,0 +1,51 @@
+reflex:
+  model: reflex-278m
+  step: 114000
+  parameters: 275872778
+  checkpoint_sha256: 4357f1151f782481d3f066c448c346961c4fd3deadf482050ce9ab10da48807b
+  normalizer:
+    position_scale: 0.25
+    gripper_center: 0.07740575833305473
+    gripper_scale: 0.1058092612247486
+  euler_steps: 5
+  histories: results/histories.csv
+  seed_stride: 131071
+  trajectories:
+    indices: [0, 127]
+    seed: 837291
+    draws: 512
+    fit_draws: 256
+    scramble_seed: 927011
+    cross_fit: group_parity
+  noise:
+    indices: [128, 255]
+    seed: 829167
+    direction_seed: 927014
+    pairs: 12
+  history:
+    indices: [384, 511]
+    forecast_seed: 619235
+    forecast_draws: 32
+    revision_seed: 225882
+    revision_draws: 16
+    patch_draws: 8
+
+ora:
+  model: Amazon-FAR/Ora-BF16
+  revision: 88b958391af7f29bcbbd166727d104d45391b713
+  codec_sha256: 200caf41da4b27de896d8e0c8b6119055f5f0523355bcb1566e337c80ee28737
+  action_tokens: 5
+  levels: [8, 8, 8, 8]
+  substitutions: {contexts: 384, temperature: 1, vocabulary: 4096}
+  readout:
+    heads: [[8, 19], [10, 27]]
+    candidates: 128
+    random_episodes: 16
+    random_chunks_per_episode: 128
+    random_seed: {sim: 37441010, abc: 37631325, stride: 17}
+  motion:
+    heads: [[9, 4], [9, 5]]
+    fit: 32
+    sim: 64
+    abc: 55
+  branches: {episodes: 64, sites: 256, histories: 4, decisions: [3, 4]}
